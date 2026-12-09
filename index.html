@@ -6,63 +6,72 @@
 <title>Background Music Player</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#111;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#dock{position:sticky;top:0;z-index:10;background:#1a1a1a;border-bottom:2px solid #f97316;padding:10px 14px 12px;box-shadow:0 4px 16px rgba(0,0,0,.5)}
-#trackLabel{color:#fb923c;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-#nowTitle{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0}
-#nowMeta{color:#a3a3a3;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#progressRow{display:flex;align-items:center;gap:10px;margin:10px 0 4px;color:#a3a3a3;font-size:13px;font-variant-numeric:tabular-nums}
-#seek{flex:1;accent-color:#f97316;height:28px}
-#controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px}
-button{background:#262626;color:#f5f5f5;border:1px solid #404040;border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer}
-button:hover{border-color:#f97316}
+body{margin:0;background:#141414;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#dock{position:sticky;top:0;z-index:10;background:#1c1c1c;border-bottom:1px solid #2e2e2e;padding:10px 14px 10px;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#topRow{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:baseline}
+#trackLabel{color:#fb923c;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+#nowTitle{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#moodPill{background:#2b2b2b;color:#d6d6d6;border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}
+#nowMeta{grid-column:2;color:#a3a3a3;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+#progressRow{display:flex;align-items:center;gap:12px;margin:8px 0 2px;color:#a3a3a3;font-size:14px;font-variant-numeric:tabular-nums}
+#seek{flex:1;accent-color:#f97316;height:28px;min-width:0}
+#controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:2px}
+button{background:#232323;color:#f5f5f5;border:1px solid #3a3a3a;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
 button.active{background:#f97316;border-color:#f97316;color:#111;font-weight:700}
-#playBtn{background:#f97316;border-color:#f97316;color:#111;width:58px;height:58px;border-radius:50%;font-size:22px;font-weight:700}
-#volRow{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:6px}
-#volume{width:130px;accent-color:#f97316}
-#status{color:#fca5a5;text-align:center;font-size:14px;min-height:18px;margin-top:4px}
-#tools{display:flex;gap:10px;padding:12px 14px;flex-wrap:wrap}
-#search{flex:1;min-width:180px;background:#1f1f1f;color:#f5f5f5;border:1px solid #404040;border-radius:10px;padding:11px 12px;font-size:16px}
-#moodFilter{background:#1f1f1f;color:#f5f5f5;border:1px solid #404040;border-radius:10px;padding:11px;font-size:15px}
+.plainBtn{background:transparent;border:none;padding:8px 4px;font-size:17px}
+#playBtn{background:#f97316;border:none;color:#111;width:64px;height:64px;border-radius:50%;font-size:24px;font-weight:700;flex:none}
+#secondRow{display:flex;align-items:center;gap:9px;margin-top:8px}
+#shuffleBtn{width:46px;height:46px;border-radius:50%;padding:0;font-size:18px;flex:none}
+#moodBtn,#loopBtn{padding:11px 18px;white-space:nowrap}
+#volSpacer{flex:1}
+#muteBtn{background:transparent;border:none;padding:6px 2px;font-size:18px}
+#volume{width:92px;accent-color:#f97316}
+#status{color:#fca5a5;text-align:center;font-size:14px;min-height:0;margin-top:2px}
+#tools{display:flex;gap:10px;padding:12px 14px}
+#search{flex:1;min-width:0;background:#1f1f1f;color:#f5f5f5;border:1px solid #383838;border-radius:12px;padding:13px 14px;font-size:16px}
+#moodFilter{background:#1f1f1f;color:#f5f5f5;border:1px solid #383838;border-radius:12px;padding:12px;font-size:15px;max-width:42%}
 #list{padding:0 8px 32px}
-.row{display:flex;gap:12px;align-items:center;padding:11px 10px;border-radius:10px;cursor:pointer;border-bottom:1px solid #262626}
-.row:hover{background:#1f1f1f}
-.row.playing{background:#431407;outline:1px solid #f97316}
-.row.playing .t{color:#fdba74}
+.row{display:flex;gap:14px;align-items:center;padding:13px 12px;border-radius:12px;cursor:pointer;border-bottom:1px solid #262626}
+.row.playing{background:#4d2d12;border-bottom-color:transparent}
 .row.noaudio{opacity:.45;cursor:default}
-.num{color:#fb923c;font-weight:700;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.num{color:#a3a3a3;font-weight:600;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.row.playing .num{color:#fb923c}
 .info{flex:1;min-width:0}
-.t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.a{color:#a3a3a3;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mood{color:#737373;font-size:13px;white-space:nowrap}
+.t{font-weight:700;color:#fff;font-size:17px;line-height:1.3}
+.a{color:#a3a3a3;font-size:15px;margin-top:2px}
+.mood{display:none}
 .noaudioTag{color:#fca5a5;font-size:12px;font-weight:700;white-space:nowrap}
-@media(max-width:560px){.mood{display:none}#nowTitle{font-size:17px}button{padding:8px 11px}}
+@media(max-width:560px){#nowTitle{font-size:17px}#controls{gap:14px}#volume{width:64px}#moodBtn,#loopBtn{padding:10px 13px}}
 </style>
 </head>
 <body>
 <div id="dock">
-  <div id="trackLabel">Track 1</div>
-  <div id="nowTitle"></div>
-  <div id="nowMeta"></div>
+  <div id="topRow">
+    <div id="trackLabel">Track 1</div>
+    <div id="nowTitle"></div>
+    <div id="moodPill"></div>
+    <div id="nowMeta"></div>
+  </div>
   <div id="progressRow"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
   <div id="controls">
-    <button id="shuffleBtn" aria-pressed="false" title="Shuffle">&#128256;</button>
-    <button id="prevBtn" title="Previous">&#9198;</button>
-    <button id="backBtn" title="Back 10 seconds">-10s</button>
+    <button id="prevBtn" class="plainBtn" title="Previous">&#9198;</button>
+    <button id="backBtn" class="plainBtn" title="Back 10 seconds">-10s</button>
     <button id="playBtn" title="Play/Pause">&#9654;</button>
-    <button id="fwdBtn" title="Forward 10 seconds">+10s</button>
-    <button id="nextBtn" title="Next">&#9197;</button>
-    <button id="loopBtn" title="Loop">Loop Off</button>
-    <button id="moodBtn" aria-pressed="false" title="Mood Flow">Mood Flow</button>
+    <button id="fwdBtn" class="plainBtn" title="Forward 10 seconds">+10s</button>
+    <button id="nextBtn" class="plainBtn" title="Next">&#9197;</button>
   </div>
-  <div id="volRow">
+  <div id="secondRow">
+    <button id="shuffleBtn" aria-pressed="false" title="Shuffle">&#128256;</button>
+    <button id="moodBtn" aria-pressed="false" title="Mood Flow">Mood Flow</button>
+    <button id="loopBtn" title="Loop">&#128257; Off</button>
+    <div id="volSpacer"></div>
     <button id="muteBtn" title="Mute">&#128266;</button>
     <input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume">
   </div>
   <div id="status"></div>
 </div>
 <div id="tools">
-  <input id="search" type="search" placeholder="Search song, artist, mood or track number">
+  <input id="search" type="search" placeholder="Search">
   <select id="moodFilter"><option value="">All moods</option></select>
 </div>
 <div id="list"></div>
@@ -92,7 +101,9 @@ function updateNow(){
   const t=TRACKS[current];
   $('trackLabel').textContent='Track '+t.n;
   $('nowTitle').textContent=t.title;
-  $('nowMeta').textContent=t.artist+(t.mood?' \u00B7 '+t.mood:'');
+  $('nowMeta').textContent=t.artist;
+  $('moodPill').textContent=t.mood||'';
+  $('moodPill').style.display=t.mood?'':'none';
   rows.forEach((r,i)=>r.classList.toggle('playing',i===current));
   if('mediaSession' in navigator){
     navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:'Background Music Player'});
@@ -149,7 +160,7 @@ $('shuffleBtn').addEventListener('click',e=>{shuffle=!shuffle;e.currentTarget.cl
 $('moodBtn').addEventListener('click',e=>{moodFlow=!moodFlow;e.currentTarget.classList.toggle('active',moodFlow);e.currentTarget.setAttribute('aria-pressed',moodFlow);});
 $('loopBtn').addEventListener('click',e=>{
   loopMode=(loopMode+1)%3;
-  e.currentTarget.textContent='Loop '+['Off','All','One'][loopMode];
+  e.currentTarget.innerHTML='&#128257; '+['Off','All','One'][loopMode];
   e.currentTarget.classList.toggle('active',loopMode!==0);
 });
 $('volume').addEventListener('input',e=>{
