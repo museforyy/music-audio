@@ -20,12 +20,12 @@ button{background:#232323;color:#f5f5f5;border:1px solid #3a3a3a;border-radius:9
 button.active{background:#f97316;border-color:#f97316;color:#111;font-weight:700}
 .plainBtn{background:transparent;border:none;padding:8px 4px;font-size:17px}
 #playBtn{background:#f97316;border:none;color:#111;width:64px;height:64px;border-radius:50%;font-size:24px;font-weight:700;flex:none}
-#secondRow{display:flex;align-items:center;gap:9px;margin-top:8px}
-#shuffleBtn{width:46px;height:46px;border-radius:50%;padding:0;font-size:18px;flex:none}
-#moodBtn,#loopBtn{padding:11px 18px;white-space:nowrap}
-#volSpacer{flex:1}
-#muteBtn{background:transparent;border:none;padding:6px 2px;font-size:18px}
-#volume{width:92px;accent-color:#f97316}
+#secondRow{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:6px;min-width:0}
+#shuffleBtn{width:40px;height:40px;border-radius:50%;padding:0;font-size:16px;flex:none}
+#moodBtn,#loopBtn{padding:9px 11px;font-size:14px;white-space:nowrap;flex:none}
+#volSpacer{flex:1 1 0;min-width:0}
+#muteBtn{background:transparent;border:none;padding:5px 1px;font-size:16px;flex:none}
+#volume{width:72px;min-width:36px;flex:0 1 72px;accent-color:#f97316}
 #status{color:#fca5a5;text-align:center;font-size:14px;min-height:0;margin-top:2px}
 #tools{display:flex;gap:10px;padding:12px 14px}
 #search{flex:1;min-width:0;background:#1f1f1f;color:#f5f5f5;border:1px solid #383838;border-radius:12px;padding:13px 14px;font-size:16px}
@@ -41,7 +41,7 @@ button.active{background:#f97316;border-color:#f97316;color:#111;font-weight:700
 .a{color:#a3a3a3;font-size:15px;margin-top:2px}
 .mood{display:none}
 .noaudioTag{color:#fca5a5;font-size:12px;font-weight:700;white-space:nowrap}
-@media(max-width:560px){#nowTitle{font-size:17px}#controls{gap:14px}#volume{width:64px}#moodBtn,#loopBtn{padding:10px 13px}}
+@media(max-width:560px){#nowTitle{font-size:17px}#controls{gap:14px}#secondRow{gap:5px}#shuffleBtn{width:38px;height:38px}#volume{width:56px;flex-basis:56px}#moodBtn,#loopBtn{padding:8px 9px;font-size:13px}#muteBtn{font-size:15px}}
 </style>
 </head>
 <body>
